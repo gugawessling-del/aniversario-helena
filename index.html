@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz Aniversário Helena</title>
+<style>
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(135deg, #ff758c, #ff7eb3);
+        color: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        text-align: center;
+        overflow: hidden;
+    }
+
+    .container {
+        background: rgba(0,0,0,0.3);
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        max-width: 500px;
+        animation: fadeIn 2s ease;
+    }
+
+    h1 {
+        font-size: 2.5em;
+        margin-bottom: 10px;
+    }
+
+    p {
+        font-size: 1.2em;
+        margin-bottom: 20px;
+    }
+
+    button {
+        background: white;
+        color: #ff4e7a;
+        border: none;
+        padding: 12px 20px;
+        border-radius: 10px;
+        cursor: pointer;
+        font-size: 1em;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background: #ffe3ec;
+    }
+
+    .hidden-message {
+        display: none;
+        margin-top: 20px;
+        font-style: italic;
+        animation: fadeIn 2s ease;
+    }
+
+    /* Animações */
+    @keyframes fadeIn {
+        from {opacity: 0; transform: translateY(20px);} 
+        to {opacity: 1; transform: translateY(0);} 
+    }
+
+    /* Corações flutuando */
+    .heart {
+        position: absolute;
+        bottom: -50px;
+        font-size: 20px;
+        animation: floatUp 6s linear infinite;
+    }
+
+    @keyframes floatUp {
+        0% {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        100% {
+            transform: translateY(-100vh);
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+<body>
+
+<!-- Música -->
+<audio id="musica" autoplay loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+    <h1>🎉 Feliz Aniversário Helena Brunelli Brunner 🎉</h1>
+    <p>Hoje é um dia especial... e eu não poderia deixar passar em branco.</p>
+
+    <button onclick="mostrarMensagem()">Clique aqui 💌</button>
+
+    <p class="hidden-message" id="mensagem">
+        Helena... espero de verdade que seu dia seja incrível.
+        Que esse novo ciclo venha cheio de felicidade, paz e momentos inesquecíveis.
+        
+        Independente de tudo que já aconteceu, você continua sendo alguém especial pra mim ❤️
+    </p>
+</div>
+
+<script>
+    function mostrarMensagem() {
+        document.getElementById("mensagem").style.display = "block";
+    }
+
+    // Criar corações
+    function criarCoracao() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 6000);
+    }
+
+    setInterval(criarCoracao, 500);
+</script>
+
+</body>
+</html>
